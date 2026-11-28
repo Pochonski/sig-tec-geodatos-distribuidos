@@ -164,8 +164,15 @@
   },
   "known_gap_fixed": "Los 9 casos 2PC pasaban pero el informe fallaba al ejecutar git rev-parse desde el ZIP. Se anadio metadato de ENTREGA.txt y 3 regresiones de procedencia.",
   "remaining": {
-    "institutional_crs_confirmation": "No acreditada por el PDF ni el repositorio; EPSG:8908 sigue documentado como provisional.",
     "moodle_submission": "No realizada; falta enlace de la tarea.",
     "grade": "La rubrica no permite garantizar una calificacion de 100 antes de evaluacion docente."
+  },
+  "crs_decision": {
+    "srid": 8908,
+    "name": "CR-SIRGAS epoch 2014.59 / CRTM05",
+    "project_adopted_on": "2026-11-28",
+    "user_clarification": "El profesor no indico un EPSG especifico.",
+    "scope": "Referencia comun adoptada para SIG-TEC; no constituye ratificacion oficial del TEC o del profesor.",
+    "source": "https://www.snitcr.go.cr/pdfs/normativa_tecnica/NTIG_CR04_10_2020_PERFIL_OFICIAL_DE_METADATOS_GEOGRAFICOS_DE_COSTA_RICA_ISO_19115-1_2014_NOV__19_2020_V2.pdf"
   }
 }

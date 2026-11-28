@@ -14,7 +14,7 @@ Los archivos generados están en `entrega/`, excluida de Git:
 | Archivo | Contenido |
 | --- | --- |
 | `SIG-TEC-codigo-documentacion.zip` | Fuentes del commit indicado en `ENTREGA.txt`, documentación, estilos, datos de referencia y evidencias de la entrega. |
-| `SIG-TEC-demostracion.mp4` | Video de **8:34,905**, 1920 × 1080, H.264 y audio AAC en español; menor que diez minutos. |
+| `SIG-TEC-demostracion.mp4` | Video de **8:50,188**, 1920 × 1080, H.264 y audio AAC en español; menor que diez minutos. |
 | `SIG-TEC-demostracion.srt` | Subtítulos en español; también se incluyeron como pista seleccionable del MP4. |
 | `SHA256SUMS.txt` | Hashes del ZIP, MP4 y SRT para comprobar su integridad. |
 | `entrega-manifest.json` | Commit exacto del código, tamaños y hashes del paquete final. |
@@ -132,10 +132,12 @@ del repositorio y la creación de estos archivos **no equivalen a una entrega
 en Moodle**. Registrar el comprobante de la plataforma cuando se complete
 la carga del ZIP y el video.
 
-Siguen abiertas las dos consultas al profesor que ya figuran en
-[validación](validacion.md): el CRS institucional obligatorio y la aceptación
-del renombre auditado como escenario del rubro de transacción distribuida.
-Se conserva EPSG:8908 provisionalmente y se explica el alcance del 2PC.
+El 28 de noviembre Joseph confirmó que el profesor no indicó un EPSG
+específico. SIG-TEC adopta EPSG:8908 como referencia común del proyecto,
+según [diseño](diseno.md), sin atribuir una ratificación oficial al TEC.
+El renombre auditado es el escenario 2PC implementado y probado; el PDF no
+exige su aprobación previa. La [auditoría final](auditoria-enunciado.md)
+registra cobertura, resultados y el fallo de reproducibilidad corregido.
 
 La portada del enunciado indica noviembre y la sección administrativa indica
 junio. Se usa la fecha de noviembre confirmada por Joseph. No se cambia la

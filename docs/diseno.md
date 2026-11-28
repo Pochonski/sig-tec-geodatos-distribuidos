@@ -32,7 +32,9 @@ Las ocho capas tendrán `id` (`bigint`, clave primaria en cada tabla física), `
 | Iluminación | `iluminacion` | `Point` | `codigo` y `estado` (texto), `potencia` (W) |
 | Accesibilidad | `accesibilidad` | `LineString` | `tipo` (texto) |
 
-Se usará provisionalmente EPSG:8908 (CR-SIRGAS / CRTM05) hasta confirmar el sistema institucional. Cada tabla declarará el tipo y el SRID en `geom`, por ejemplo `geometry(Polygon, 8908)`. Las geometrías importadas en otro sistema se transformarán desde su SRID de origen con `ST_Transform`. Los datos de la demostración serán sintéticos, con un objeto por capa y campus, para un total de 40 objetos. [Perfil de metadatos geográficos del IGN](https://www.snitcr.go.cr/pdfs/normativa_tecnica/NTIG_CR04_10_2020_PERFIL_OFICIAL_DE_METADATOS_GEOGRAFICOS_DE_COSTA_RICA_ISO_19115-1_2014_NOV__19_2020_V2.pdf) · [Transformación de coordenadas en PostGIS](https://postgis.net/docs/ST_Transform.html)
+SIG-TEC adopta **EPSG:8908, CR-SIRGAS época 2014.59 / CRTM05**, como referencia común de sus cinco campus. El 28 de noviembre Joseph confirmó que el profesor no indicó un EPSG específico; se cierra así la elección de implementación que antes figuraba como provisional. Es una decisión documentada del proyecto, sin atribuir al profesor ni al TEC una ratificación que no se recibió. El IGN identifica 8908 para CR-SIRGAS proyectado a CRTM05; no se confunde con CR05 / CRTM05, EPSG:5367. [Perfil de metadatos geográficos del IGN](https://www.snitcr.go.cr/pdfs/normativa_tecnica/NTIG_CR04_10_2020_PERFIL_OFICIAL_DE_METADATOS_GEOGRAFICOS_DE_COSTA_RICA_ISO_19115-1_2014_NOV__19_2020_V2.pdf)
+
+Cada tabla declara el tipo y el SRID en `geom`, por ejemplo `geometry(Polygon, 8908)`. Las geometrías importadas en otro sistema se transforman desde su SRID de origen con `ST_Transform`; asignar un SRID sin transformar las coordenadas no sustituye esa conversión. Los datos de la demostración son sintéticos, con un objeto por capa y campus, para un total de 40 objetos. [Transformación de coordenadas en PostGIS](https://postgis.net/docs/ST_Transform.html)
 
 ## Replicación y vistas
 

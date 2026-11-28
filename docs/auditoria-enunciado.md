@@ -1,10 +1,11 @@
 # Auditoría contra el enunciado - 28 de noviembre de 2026
 
-**Conclusión:** la implementación funcional está cubierta y pasó las pruebas
-descritas aquí. No corresponde afirmar que solo falta Moodle ni garantizar
-una nota de 100: la designación institucional del CRS no está acreditada y
-la entrega efectiva sigue pendiente. La calificación cualitativa corresponde
-al profesor.
+**Conclusión:** no se encontraron pendientes funcionales en el alcance
+revisado y la implementación pasó las pruebas descritas aquí. Tras aclarar
+que el profesor no indicó un EPSG específico, se documentó EPSG:8908 como
+referencia común elegida para SIG-TEC. Los archivos están preparados;
+la entrega efectiva en Moodle sigue pendiente. Esta auditoría no garantiza
+una nota de 100: la calificación cualitativa corresponde al profesor.
 
 Se contrastaron las siete páginas y las imágenes del
 [enunciado](../Tercer%20Proyecto%20Enunciado.pdf), el código, los informes
@@ -19,12 +20,12 @@ Los porcentajes son los pesos de la rúbrica; no son puntos ya otorgados.
 
 | Rubro | Peso | Comprobación | Estado |
 | --- | ---: | --- | --- |
-| Arquitectura y modelo geográfico | 15 % | Cinco propietarios y un central; ocho capas con los atributos del modelo, tipos `Polygon`, `LineString` y `Point`, ID `BIGINT` global, campus y geometrías válidas. | Verificado técnicamente; reserva institucional del CRS. |
+| Arquitectura y modelo geográfico | 15 % | Cinco propietarios y un central; ocho capas con los atributos del modelo, tipos `Polygon`, `LineString` y `Point`, ID `BIGINT` global, campus y geometrías válidas. | Verificado; EPSG:8908 adoptado y documentado como decisión del proyecto. |
 | Nodos y estructura PostGIS | 15 % | El ZIP arrancó seis bases nuevas con PostGIS, puertos distintos, volúmenes independientes y 40 semillas. | Verificado desde cero. |
 | Replicación y vistas | 20 % | 40 casos SQL de cinco campus por ocho capas: altas, cambios, bajas, dos saltos, permisos y `ROLLBACK`. Reejecución de bootstrap después de editar y eliminar semillas y de ejecutar 2PC. | Verificado; datos, auditorías, secuencias y slots se conservaron. |
 | QGIS y complemento | 20 % | 40 vistas del proveedor; CRUD y geometría en las ocho capas. Diez pruebas de contrato, ocho del complemento sin omisiones, siete de mapas y una de publicación de estilos. Autenticación de una cuenta sin campus incluida en el laboratorio de auditoría. | Verificado; validación manual previa del 27–28 de noviembre documentada. |
 | Transacciones, respaldos y recuperación | 20 % | Cuatro casos de CLI, nueve de recuperación y operación idempotente en los cinco campus. Se volvieron a verificar los seis respaldos originales lógicos y físicos. PITR y reincorporación reales están acreditados por los informes históricos del laboratorio. | Verificado con el alcance de cada evidencia identificado. |
-| Documentación y demostración | 10 % | Enlaces internos revisados, fuentes y licencia OSM, ZIP íntegro y video de 8:34,905 con capturas auténticas, voz sintética y subtítulos. | Archivos preparados; falta entrega en Moodle. |
+| Documentación y demostración | 10 % | Enlaces internos revisados, fuentes y licencia OSM, ZIP íntegro y video menor que diez minutos con capturas auténticas, voz sintética y subtítulos. | Archivos preparados; falta entrega en Moodle. |
 
 ## Hallazgo corregido
 
@@ -46,16 +47,19 @@ referencias. La auditoría no eliminó esos controles para hacerlas funcionar
 desde un archivo sin historial. Se actualizaron dos recomendaciones de la
 documentación que todavía describían capturas pendientes o el perfil antiguo.
 
-## Qué impide declarar cierre total
+## Aclaración del CRS y cierre de entrega
 
-1. **CRS institucional.** La página 3 pide un sistema definido
-   institucionalmente, pero no proporciona un EPSG. El proyecto utiliza 8908
-   de forma consistente y transforma la referencia OSM; su documentación
-   todavía lo declara provisional. Falta cerrar esa designación con la
-   indicación del curso o con una decisión institucional válida. No hay un
-   fallo detectado de tipo geométrico o de SRID en la implementación.
-2. **Moodle.** El ZIP y el video existen y están comprobados, pero no hay
-   constancia de su carga ni comprobante de entrega.
+La página 3 pide una referencia espacial común definida institucionalmente,
+sin proporcionar un EPSG. Joseph confirmó el 28 de noviembre que no hubo
+otra indicación del profesor. Para la implementación institucional simulada,
+SIG-TEC adopta EPSG:8908 de forma expresa en [diseño](diseno.md), respaldado
+por la documentación del IGN. La elección no acredita una política oficial
+del TEC ni una aprobación docente; tampoco equivale a decir que el profesor
+exige 8908. Las ocho capas usan ese SRID y la referencia OSM se transforma.
+No se detectaron fallos de tipo geométrico o de SRID.
+
+**Moodle sigue pendiente.** El ZIP y el video existen y están comprobados,
+pero no hay constancia de su carga ni comprobante de entrega.
 
 El PDF no exige aprobar por adelantado el caso concreto de renombre auditado
 ni prohíbe las pruebas en un laboratorio aislado. Consultar al profesor sobre

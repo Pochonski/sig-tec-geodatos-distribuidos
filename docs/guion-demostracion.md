@@ -10,7 +10,7 @@ en la instalación original. Las evidencias de 2PC, PITR y reincorporación
 proceden del laboratorio `sig-tec-rejoin-lab`; indicar ese proyecto y las
 fechas al mostrarlas. Este documento prepara la grabación: todavía no es un
 registro de la lectura cronometrada de las tres voces. El 28 de noviembre se
-exportó además un video con narración sintética de **8:34,905**, capturas
+exportó además un video con narración sintética de **8:50,188**, capturas
 reales y evidencias históricas rotuladas. Sus archivos y comprobaciones están
 en [entrega final](entrega.md). El presupuesto de esta exposición en vivo
 sigue siendo 9:20.
@@ -208,7 +208,7 @@ obtener una toma nueva.
 
 El tiempo de **9:20 es el presupuesto de la exposición en vivo**, no una
 duración observada de las tres voces. El video narrado ya exportado dura
-**8:34,905**, utiliza voz sintética en español e incluye subtítulos. Se
+**8:50,188**, utiliza voz sintética en español e incluye subtítulos. Se
 decodificó completo sin errores, se verificaron audio y duración y se
 revisaron fotogramas de los capítulos principales. La información de
 fuentes, generación, archivos y estado de Moodle está en
