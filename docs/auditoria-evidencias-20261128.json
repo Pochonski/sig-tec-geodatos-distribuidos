@@ -1,0 +1,171 @@
+{
+  "generated_at_utc": "2026-11-28T19:59:51.792672+00:00",
+  "audited_delivery_commit": "e3b4ac76acbbac7f8e70f03949d60ae5658deea0",
+  "environment": {
+    "project": "sig-tec-auditoria-20261128-c02abc",
+    "ports": [
+      60430,
+      60435
+    ],
+    "isolated_from_original": true,
+    "test_nodes_stopped_volumes_preserved": true
+  },
+  "method": "ZIP extraido sin .git; contrasenas nuevas y puertos distintos; adaptacion de puertos solo en el arnes de pruebas, sin modificar logica del sistema.",
+  "source_patch": {
+    "file": "ops/test_recovery.py",
+    "purpose": "Permitir guardar el informe desde un ZIP sin historial Git",
+    "sha256": "892e3a5aeb62f09fddcac52e92e950492033caf8d90e69f82a8589a606971828"
+  },
+  "sql": {
+    "campuses": 5,
+    "layers_per_campus": 8,
+    "crud_and_replication_cases": 40,
+    "permissions_and_rollback": true
+  },
+  "qgis": {
+    "contract_tests": 10,
+    "plugin_tests": 8,
+    "plugin_skipped": 0,
+    "map_tests": 7,
+    "style_publication_tests": 1,
+    "provider_views": 40,
+    "provider_crud_geometry_and_isolation_layers": 8,
+    "note": "La prueba de estilos omitida al usar el Python de QGIS se repitio con Python estandar, su interprete documentado, y paso sin omisiones."
+  },
+  "two_phase": {
+    "cli_tests": 4,
+    "recovery_tests": 9,
+    "recovery_report_written_from_zip": true,
+    "recovery_scenarios": [
+      {
+        "scenario": "test_after_both_prepare_before_decision",
+        "decision": "ABORT",
+        "audit_rows": 0,
+        "prepared_transactions": 0,
+        "retries_unchanged": true
+      },
+      {
+        "scenario": "test_after_commit_decision",
+        "decision": "COMMIT",
+        "audit_rows": 1,
+        "prepared_transactions": 0,
+        "retries_unchanged": true
+      },
+      {
+        "scenario": "test_after_first_prepare",
+        "decision": "ABORT",
+        "audit_rows": 0,
+        "prepared_transactions": 0,
+        "retries_unchanged": true
+      },
+      {
+        "scenario": "test_after_only_one_commit",
+        "decision": "COMMIT",
+        "audit_rows": 1,
+        "prepared_transactions": 0,
+        "retries_unchanged": true
+      },
+      {
+        "scenario": "test_central_inaccessible_with_commit",
+        "decision": "COMMIT",
+        "audit_rows": 1,
+        "prepared_transactions": 0,
+        "retries_unchanged": true
+      },
+      {
+        "scenario": "test_central_inaccessible_without_decision",
+        "decision": "ABORT",
+        "audit_rows": 0,
+        "prepared_transactions": 0,
+        "retries_unchanged": true
+      },
+      {
+        "scenario": "test_concurrent_recovery",
+        "decision": "COMMIT",
+        "audit_rows": 1,
+        "prepared_transactions": 0,
+        "retries_unchanged": true
+      },
+      {
+        "scenario": "test_missing_branch_requires_reconciliation",
+        "decision": "COMMIT",
+        "audit_rows": 1,
+        "prepared_transactions": 0,
+        "retries_unchanged": true
+      },
+      {
+        "scenario": "test_uncertain_abort_acknowledgement",
+        "decision": "ABORT",
+        "audit_rows": 0,
+        "prepared_transactions": 0,
+        "retries_unchanged": true
+      }
+    ],
+    "five_campuses": [
+      {
+        "campus": "cartago",
+        "operation_id": "0b064420-7fbb-40c8-ac18-1ac6131c6771",
+        "completed": true,
+        "audit_rows": 1,
+        "geom_unchanged": true,
+        "retry_completed": true
+      },
+      {
+        "campus": "san_jose",
+        "operation_id": "890fc8f8-bf55-489b-aff7-3b22756c5e96",
+        "completed": true,
+        "audit_rows": 1,
+        "geom_unchanged": true,
+        "retry_completed": true
+      },
+      {
+        "campus": "san_carlos",
+        "operation_id": "c63dc8cc-a4b2-4c8a-a406-1cf8228a4c3f",
+        "completed": true,
+        "audit_rows": 1,
+        "geom_unchanged": true,
+        "retry_completed": true
+      },
+      {
+        "campus": "alajuela",
+        "operation_id": "add8d1e5-bdeb-4508-8c22-f46e43899052",
+        "completed": true,
+        "audit_rows": 1,
+        "geom_unchanged": true,
+        "retry_completed": true
+      },
+      {
+        "campus": "limon",
+        "operation_id": "7fe1af4b-7b72-4c52-9571-895b0e798174",
+        "completed": true,
+        "audit_rows": 1,
+        "geom_unchanged": true,
+        "retry_completed": true
+      }
+    ]
+  },
+  "bootstrap_idempotency": {
+    "passed": true,
+    "six_nodes_identical": true,
+    "table_hashes": 266,
+    "sequences_and_slots_unchanged": true
+  },
+  "original_backups_reverified": {
+    "nodes": 6,
+    "logical_and_physical": true,
+    "directory": "ops/backups/20261116T211337Z-560cfd46"
+  },
+  "original_installation_after_audit": {
+    "nodes_healthy": 6,
+    "objects_per_node": 40,
+    "prepared_transactions": 0,
+    "wal_failed_count": 0,
+    "central_demo_accounts_read_only": 5
+  },
+  "known_gap_fixed": "Los 9 casos 2PC pasaban pero el informe fallaba al ejecutar git rev-parse desde el ZIP. Se anadio metadato de ENTREGA.txt y 3 regresiones de procedencia.",
+  "remaining": {
+    "institutional_crs_confirmation": "No acreditada por el PDF ni el repositorio; EPSG:8908 sigue documentado como provisional.",
+    "moodle_submission": "No realizada; falta enlace de la tarea.",
+    "grade": "La rubrica no permite garantizar una calificacion de 100 antes de evaluacion docente."
+  }
+}

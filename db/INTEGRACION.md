@@ -215,6 +215,12 @@ de indisponibilidad al intentar otro ingreso y el reingreso después de
 recuperar el central. Los valores originales se restauraron y la réplica se
 comprobó en los seis nodos. Ver [validación](../docs/validacion.md).
 
+Para el estado actual del equipo de Joseph, la revisión de mapas del 28 de
+noviembre utilizó el perfil `sig_tec_mapas_20261127` y guardó el proyecto local
+`qgis/SIG-TEC-mapas-local.qgz`. La ventana antigua de `sig_tec_main` dejó de
+responder y se conservó abierta. Usar el perfil validado más reciente para
+la demostración; los perfiles y sus credenciales siguen fuera de Git.
+
 ## Resultado de la prueba integrada
 
 En Windows con QGIS 3.44.15 y volúmenes nuevos se verificó:
