@@ -12,7 +12,7 @@ Partir de una instalación nueva con los cinco campus y el nodo central. La semi
 
 | Prueba | Resultado esperado |
 | --- | --- |
-| Inventario inicial | Las ocho vistas del esquema `sig` muestran cinco objetos cada una. Comprobar `edificios`, `parqueos` y `zonas_verdes` como `Polygon`, `carreteras`, `aceras` y `accesibilidad` como `LineString`, y `puntos_interes` e `iluminacion` como `Point`. Las 40 geometrías son válidas y tienen SRID 8908, provisional hasta confirmar el institucional. |
+| Inventario inicial | Las ocho vistas del esquema `sig` muestran cinco objetos cada una. Comprobar `edificios`, `parqueos` y `zonas_verdes` como `Polygon`, `carreteras`, `aceras` y `accesibilidad` como `LineString`, y `puntos_interes` e `iluminacion` como `Point`. Las 40 geometrías son válidas y tienen SRID 8908, referencia común adoptada por el proyecto y documentada en diseño. |
 | Identidad y pertenencia | Comprobar identificadores `BIGINT` únicos entre campus y capas. Verificar que cada `id` sigue la secuencia que arranca en `campus_id` y avanza de cinco en cinco. Contrastar `campus_id` con el nodo propietario. |
 | Autenticación | Abrir el complemento con una cuenta de cada campus. El servidor central valida la identidad y el complemento carga ocho vistas del nodo correspondiente a Cartago (1), San José (2), San Carlos (3), Alajuela (4) o Limón (5). Cada sesión ve objetos de los cinco campus. Con credenciales inválidas, el complemento rechaza el acceso y el proyecto vacío conserva cero capas. |
 | Edición local | En cada campus insertar, cambiar atributos y geometría, y eliminar un objeto propio desde QGIS. Cubrir las ocho capas entre las cinco sesiones, por ejemplo Cartago con edificios y carreteras, San José con aceras y parqueos, San Carlos con zonas verdes y puntos de interés, Alajuela con iluminación y Limón con accesibilidad. Verificar el resultado en la tabla de origen y recargar la vista después de guardar. |
@@ -137,7 +137,8 @@ las pistas y el audio presente, y revisó los fotogramas principales. Las
 ejecuciones 2PC/PITR/reincorporación del laboratorio se muestran como evidencia
 histórica con su fecha. El ZIP se prepara desde un commit de Git limpio.
 La [guía de entrega](entrega.md) distingue los archivos locales listos de la
-entrega efectiva en Moodle y mantiene abiertas las consultas al profesor.
+entrega efectiva en Moodle. La [auditoría final](auditoria-enunciado.md)
+incluye la instalación desde el ZIP y las pruebas repetidas el 28 de noviembre.
 
 ## Fecha de entrega
 
@@ -146,7 +147,7 @@ Joseph confirmó para el equipo el **lunes 30 de noviembre de 2026 a las
 administrativa (p. 6) contradice esa confirmación; usar noviembre para la
 planificación y la entrega.
 
-## Consultas pendientes al profesor
+## Decisiones de cierre del 28 de noviembre
 
-- **Transacciones distribuidas.** Confirmar si el renombrado administrativo en el campus propietario y su auditoría central mediante 2PC satisface el rubro de la p. 6 y qué fallo debe demostrarse.
-- **Referencia espacial.** Confirmar si existe un CRS institucional obligatorio para las capas de la p. 3. EPSG:8908 es el valor provisional para desarrollo y pruebas.
+- **Transacciones distribuidas.** El renombrado administrativo y su auditoría central implementan el escenario 2PC del proyecto. Se probaron éxito, aborto, reinicio y reintentos sin auditorías duplicadas. La rúbrica no exige autorización previa de ese caso de negocio; su evaluación corresponde al profesor.
+- **Referencia espacial.** Joseph confirmó que el profesor no indicó un EPSG específico. Se adopta EPSG:8908 como referencia común de SIG-TEC, con fundamento del IGN y transformaciones documentadas en [diseño](diseno.md). La decisión del proyecto no se presenta como una ratificación oficial del TEC.

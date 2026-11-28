@@ -181,7 +181,12 @@ En Git Bash para Windows, anteponer `MSYS_NO_PATHCONV=1` para que no reescriba l
 
 Las pruebas de QGIS usan una base de autenticación temporal y requieren los estilos publicados. Reconocen un rechazo de edición sin leer el texto del error: QGIS no puede confirmar el cambio y la fila sigue igual al leerla con una conexión nueva. Las filas temporales se registran para borrarse con `addCleanup`, de modo que se eliminan aunque falle una aserción después del alta.
 
-En la demostración de [validación](../docs/validacion.md) faltan las capturas manuales del inicio de sesión, la edición y el cambio de estilo visto desde dos campus.
+Las comprobaciones manuales del inicio de sesión, edición propia, rechazo de
+edición ajena y caída del central están registradas en
+[validación](../docs/validacion.md). La [entrega final](../docs/entrega.md)
+incluye las capturas y el video del 28 de noviembre. El estilo compartido se
+comprobó en los nodos y mediante las pruebas del proveedor; la sesión visual
+del 27 no incluyó publicar una nueva versión gráfica de un estilo.
 
 ## Contrato con la base común
 

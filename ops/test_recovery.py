@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import re
 import socket
 import subprocess
 import sys
@@ -21,6 +22,28 @@ from verify import inventory
 
 ROOT = Path(__file__).resolve().parent
 RESULTS = []
+
+
+def source_metadata(directory=ROOT):
+    """El informe también debe poder guardarse desde el ZIP, que no incluye .git."""
+    try:
+        revision = subprocess.check_output(
+            ['git', '-C', str(directory), 'rev-parse', 'HEAD'],
+            text=True, encoding='utf-8', stderr=subprocess.DEVNULL, timeout=10,
+        ).strip()
+        return {'base_commit': revision, 'source_type': 'git',
+                'source_note': 'SHA de HEAD del checkout utilizado; no certifica ausencia de cambios locales.'}
+    except (OSError, subprocess.SubprocessError):
+        pass
+    delivery = Path(directory).parent / 'ENTREGA.txt'
+    if delivery.is_file():
+        match = re.search(r'^Commit:\s*([0-9a-f]{40})\s*$',
+                          delivery.read_text(encoding='utf-8'), re.MULTILINE | re.IGNORECASE)
+        if match:
+            return {'base_commit': match.group(1).lower(), 'source_type': 'zip',
+                    'source_note': 'Commit declarado en ENTREGA.txt del ZIP; no hay historial Git local.'}
+    return {'base_commit': None, 'source_type': 'unknown',
+            'source_note': 'Fuente sin metadatos Git ni commit de entrega disponible.'}
 
 
 def existing_data(values):
@@ -297,8 +320,7 @@ if __name__ == '__main__':
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     report = {
         'executed_at_utc': datetime.now(timezone.utc).isoformat(),
-        'base_commit': subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True, encoding='utf-8').strip(),
-        'source_note': 'Cambios de ops/ sin commit; ejecutar el comando para regenerar evidencia.',
+        **source_metadata(),
         'command': 'ops/.venv/bin/python -B ops/test_recovery.py',
         'python': sys.version.split()[0], 'psycopg': psycopg.__version__,
         'servers': getattr(RecoveryIntegration, 'versions', {}),

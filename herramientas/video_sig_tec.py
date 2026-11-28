@@ -203,7 +203,7 @@ def render(scene, index, evidence):
         text(draw, "github.com/Pochonski/", (110, 320, 1805, 385), 44, GREEN, True)
         text(draw, "sig-tec-geodatos-distribuidos", (110, 395, 1805, 465), 47, TEXT, True)
         text(draw, "6 nodos saludables   ·   8 capas   ·   40 objetos ficticios\nNombres originales restaurados   ·   0 transacciones preparadas", (95, 560, 1820, 700), 35)
-        text(draw, "Pendiente de confirmación docente: CRS institucional y escenario 2PC.\nCréditos cartográficos: © OpenStreetMap contributors · ODbL 1.0\nhttps://www.openstreetmap.org/copyright", (95, 770, 1820, 935), 28, MUTED)
+        text(draw, "EPSG:8908: referencia común adoptada por SIG-TEC. Entrega en Moodle pendiente.\nCréditos cartográficos: © OpenStreetMap contributors · ODbL 1.0\nhttps://www.openstreetmap.org/copyright", (95, 770, 1820, 935), 28, MUTED)
     else:
         raise ValueError(kind)
     draw.line((64, 960, 1855, 960), fill="#315064", width=2)

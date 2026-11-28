@@ -16,6 +16,7 @@ Proyecto de Bases de Datos II del Tecnológico de Costa Rica. SIG-TEC permite co
 - [Pruebas y demostración](docs/validacion.md). Criterios de aceptación, recuperación, guion del video y pendientes del curso.
 - [Guion y ensayo del video](docs/guion-demostracion.md). Reparto de voz, objetivo de 9:20 y comandos para mostrar las evidencias.
 - [Entrega final](docs/entrega.md). Video exportado de 8:35, ZIP de fuentes y documentación, verificación técnica y cobertura de la rúbrica.
+- [Auditoría contra el enunciado](docs/auditoria-enunciado.md). Prueba del ZIP desde cero, cobertura comprobada, correcciones y reservas para el cierre.
 - [Mapas de las sedes](docs/mapas-campus.md). Fondo OpenStreetMap y referencia vectorial de consulta de Cartago, con fuentes y cobertura.
 - [Reparto del trabajo](docs/reparto.md). Responsables, ramas, interfaces y entornos de prueba para empezar en paralelo.
 - [Base distribuida](db/README.md). Arranque de los seis nodos, cuentas de prueba y validación de ocho capas en cinco campus.

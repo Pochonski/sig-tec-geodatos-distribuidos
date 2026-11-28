@@ -14,7 +14,7 @@ Los archivos generados están en `entrega/`, excluida de Git:
 | Archivo | Contenido |
 | --- | --- |
 | `SIG-TEC-codigo-documentacion.zip` | Fuentes del commit indicado en `ENTREGA.txt`, documentación, estilos, datos de referencia y evidencias de la entrega. |
-| `SIG-TEC-demostracion.mp4` | Video de **8:34,905**, 1920 × 1080, H.264 y audio AAC en español; menor que diez minutos. |
+| `SIG-TEC-demostracion.mp4` | Video de **8:50,188**, 1920 × 1080, H.264 y audio AAC en español; menor que diez minutos. |
 | `SIG-TEC-demostracion.srt` | Subtítulos en español; también se incluyeron como pista seleccionable del MP4. |
 | `SHA256SUMS.txt` | Hashes del ZIP, MP4 y SRT para comprobar su integridad. |
 | `entrega-manifest.json` | Commit exacto del código, tamaños y hashes del paquete final. |
@@ -96,6 +96,11 @@ sustituir por capturas ficticias. FFmpeg y ffprobe deben estar en `PATH`.
 La narración usa una voz española instalada en Windows y no requiere subir
 el texto ni las imágenes a un servicio externo.
 
+La captura de evidencia nueva y el empaquetado consultan metadatos de Git y
+se ejecutan desde un checkout. Para volver a montar el video desde el ZIP se
+pueden reutilizar sus evidencias fechadas y omitir la captura inicial; no se
+presentan esas capturas previas como una ejecución nueva.
+
 Después de guardar los cambios en Git y validar el MP4, generar el paquete:
 
 ```powershell
@@ -106,6 +111,20 @@ El comando exige un árbol de Git limpio, empaqueta el commit actual, revisa
 las rutas excluidas, verifica el ZIP y contrasta el hash del video. No genera
 un paquete a partir de archivos sin guardar en Git.
 
+### ZIP y checkout Git
+
+El ZIP permite instalar las bases, cargar el complemento y ejecutar la CLI
+2PC. `ops/test_recovery.py` toma el commit de `ENTREGA.txt` cuando no existe
+`.git`, de modo que puede guardar su informe después de ejecutar las pruebas.
+
+Las herramientas vigiladas `ops/wal.py`, `ops/pitr.py` y el planificador de
+reincorporación consultan la rama o referencias de Git como parte de sus
+controles. Para repetir esos procedimientos se utiliza un **clon del
+repositorio**, en `main`, y se siguen `ops/WAL.md`, `ops/PITR.md` y
+`ops/REINCORPORACION.md`. No se elimina ese control ni se crea un repositorio
+ficticio dentro del ZIP para eludirlo. La evidencia previa de esas ejecuciones
+permanece incluida en el paquete.
+
 ## Cierre administrativo
 
 El archivo exportado y el ZIP quedan preparados localmente. La publicación
@@ -113,10 +132,12 @@ del repositorio y la creación de estos archivos **no equivalen a una entrega
 en Moodle**. Registrar el comprobante de la plataforma cuando se complete
 la carga del ZIP y el video.
 
-Siguen abiertas las dos consultas al profesor que ya figuran en
-[validación](validacion.md): el CRS institucional obligatorio y la aceptación
-del renombre auditado como escenario del rubro de transacción distribuida.
-Se conserva EPSG:8908 provisionalmente y se explica el alcance del 2PC.
+El 28 de noviembre Joseph confirmó que el profesor no indicó un EPSG
+específico. SIG-TEC adopta EPSG:8908 como referencia común del proyecto,
+según [diseño](diseno.md), sin atribuir una ratificación oficial al TEC.
+El renombre auditado es el escenario 2PC implementado y probado; el PDF no
+exige su aprobación previa. La [auditoría final](auditoria-enunciado.md)
+registra cobertura, resultados y el fallo de reproducibilidad corregido.
 
 La portada del enunciado indica noviembre y la sección administrativa indica
 junio. Se usa la fecha de noviembre confirmada por Joseph. No se cambia la
